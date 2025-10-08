@@ -1,0 +1,49 @@
+# примеры API-запросов
+
+@baseUrl = http://127.0.0.1:8000/api
+
+# получение объявлений
+GET {{baseUrl}}/advertisements/
+Content-Type: application/json
+
+###
+
+# создание объявления
+POST {{baseUrl}}/advertisements/
+Content-Type: application/json
+Authorization: Token c3fbd8dcabf90562a04db577838e7e34f5bd9ab8
+
+{
+  "title": "Стул IKEA",
+  "description": "НеСрочно"
+}
+
+###
+
+# попытка поменять объявление
+PATCH {{baseUrl}}/advertisements/30/
+Content-Type: application/json
+#Authorization: Token c3fbd8dcabf90562a04db577838e7e34f5bd9ab8
+
+{
+  "status": "CLOSED"
+}
+
+###
+
+# фильтрация по создателю
+GET {{baseUrl}}/advertisements/?creator=1
+Content-Type: application/json
+
+###
+
+# фильтрация по дате
+GET {{baseUrl}}/advertisements/?created_at_before=2025-05-02
+Content-Type: application/json
+
+###
+
+# попытка удалить объявление
+DELETE {{baseUrl}}/advertisements/82/
+Content-Type: application/json
+Authorization: Token 313937dff3af5e4cd2eb19df44070451a6e6e3d0
